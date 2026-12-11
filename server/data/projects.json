@@ -1,0 +1,257 @@
+[
+  {
+    "id": "ovoz",
+    "title": "Ovoz",
+    "kind": "AI · Speech recognition",
+    "period": "Nov 2026",
+    "short": "Fine-tunes Whisper for Uzbek speech. On read speech, 18 of 100 words wrong instead of 90 for the best untuned model; on real conversation it is still about 48, and the write-up says why.",
+    "summary": "How much better than off-the-shelf Whisper can fine-tuning get on Uzbek speech (Latin script), and where does it still fail? Ovoz is the data preparation, training, evaluation, export and demo code, plus the measured answers, with published models.",
+    "points": [
+      "Baselines first: the best untuned model (Whisper large-v3) gets 90.1 of every 100 words wrong on the Common Voice test set. The best fine-tuned model (Whisper medium with LoRA) gets 18.2 wrong (95% interval 17.2 to 19.1), and 27.1 on FLEURS.",
+      "A harder test: 126 clips of unscripted talk recorded by 4 people with their consent. The best model gets 47.8 of 100 words wrong, with a wide interval (35 to 61) because there are only 4 speakers. 19% of the words never appeared in the training text, and the model missed 71% of those.",
+      "Compared 13 training runs: LoRA rank, full fine-tuning, 10 to 100% of the data and longer training. More data helped most (43, 34, 29 and 24 of 100 wrong at 10, 25, 50 and 100% of the data, on the small model). Moving from small to medium was the one big step.",
+      "Three runs diverged at the first learning rate. I reported them, reran at half the rate, and marked those reruns as not like-for-like."
+    ],
+    "tech": [
+      "Python",
+      "PyTorch",
+      "Whisper",
+      "Hugging Face"
+    ],
+    "stack": [
+      "Python",
+      "PyTorch",
+      "Whisper",
+      "LoRA",
+      "Hugging Face",
+      "CTranslate2",
+      "FastAPI",
+      "Gradio"
+    ],
+    "links": [
+      {
+        "label": "View code on GitHub",
+        "url": "https://github.com/rahimjonkomiljonov/ovoz"
+      },
+      {
+        "label": "Read the case study",
+        "url": "https://github.com/rahimjonkomiljonov/ovoz/blob/master/docs/case_study.md"
+      },
+      {
+        "label": "Model on Hugging Face",
+        "url": "https://huggingface.co/rahimjonkomiljonov/ovoz-whisper-medium-uz"
+      }
+    ]
+  },
+  {
+    "id": "clearko",
+    "title": "ClearKo",
+    "kind": "AI · Document understanding",
+    "period": "Nov 2026",
+    "short": "Photograph a Korean contract and get it explained in Uzbek, Russian or English: key facts, red flags that quote the original Korean, and what to do next. Measured against a plain-prompt baseline.",
+    "summary": "A web app that explains Korean documents to people who cannot read them. Photograph a rental contract, phone plan or part-time job contract and ClearKo reads it and explains it in Uzbek, Russian or English: a summary, key facts, red flags that quote the original Korean, and a to-do list. It explains documents; it is not legal advice.",
+    "points": [
+      "Pipeline: OpenCV preprocessing, PaddleOCR, then a local LLM (qwen2.5:7b through Ollama) that reviews every added clause by id, plus fixed rules such as the legal minimum wage.",
+      "Measured, not assumed: on 4 synthetic documents with 32 planted problems, ClearKo found 31 and a plain “explain this” prompt on the same model found 22.",
+      "Shows the scan’s own Korean text with every flag, and hides any quote it cannot find in the scan, so it never shows invented Korean.",
+      "Uzbek comes from NLLB-200 translating the English analysis, because the local models could not write usable Uzbek. A native Uzbek speaker still needs to review it."
+    ],
+    "tech": [
+      "Python",
+      "FastAPI",
+      "OpenCV",
+      "Next.js"
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "OpenCV",
+      "PaddleOCR",
+      "Ollama",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "links": [
+      {
+        "label": "View code on GitHub",
+        "url": "https://github.com/rahimjonkomiljonov/clearko"
+      },
+      {
+        "label": "Read the case study",
+        "url": "https://github.com/rahimjonkomiljonov/clearko/blob/main/docs/case-study.md"
+      },
+      {
+        "label": "Open live demo",
+        "url": "https://clearko-ras-5e26.vercel.app"
+      }
+    ]
+  },
+  {
+    "id": "tracker",
+    "title": "Live Audience Attention Tracker",
+    "kind": "AI · Computer vision",
+    "period": "Aug – Sep 2026",
+    "short": "Watches webcam video of an audience and labels each person attentive, partially engaged or looking away, using head pose and eye gaze. Privacy-first: no frames or identities stored.",
+    "summary": "A real-time computer-vision system that watches webcam video of an audience and labels each person as attentive, partially engaged or looking away, based on head pose and eye gaze.",
+    "points": [
+      "MediaPipe face landmarks give 3D head pose (yaw and pitch) from facial transformation matrices.",
+      "Eye-gaze blendshapes catch people whose head faces forward but whose eyes are elsewhere.",
+      "Tracks many faces at once with live engagement % on a browser dashboard (FastAPI, WebSockets, MJPEG streaming).",
+      "Calibrates the camera automatically to correct for viewing angle."
+    ],
+    "tech": [
+      "Python",
+      "MediaPipe",
+      "OpenCV",
+      "FastAPI"
+    ],
+    "stack": [
+      "Python",
+      "MediaPipe",
+      "OpenCV",
+      "FastAPI",
+      "WebSockets",
+      "NumPy",
+      "Pandas"
+    ],
+    "links": [
+      {
+        "label": "View code on GitHub",
+        "url": "https://github.com/rahimjonkomiljonov/live-audience-attention-tracker"
+      }
+    ]
+  },
+  {
+    "id": "overlap",
+    "title": "Overlap",
+    "kind": "Web · Full-stack",
+    "period": "2026",
+    "short": "A Korean-first campus app built on one idea: you already overlap with people on your campus. Same course, same club, free the same hour.",
+    "summary": "A Korean-first campus web app built on one idea: you already overlap with people on your campus. Same course, same club, free the same hour.",
+    "points": [
+      "Bilingual interface (한국어 / English) with a waitlist landing page, deployed on Vercel.",
+      "Built with Next.js 16 and TypeScript.",
+      "The source repository is private, so the live site is the best way to see it."
+    ],
+    "tech": [
+      "Next.js 16",
+      "TypeScript",
+      "Vercel"
+    ],
+    "stack": [
+      "Next.js 16",
+      "TypeScript",
+      "Vercel"
+    ],
+    "links": [
+      {
+        "label": "Open live site",
+        "url": "https://overlap-vert.vercel.app"
+      }
+    ]
+  },
+  {
+    "id": "polling",
+    "title": "Audience Polling & Q&A",
+    "kind": "Web · Realtime",
+    "period": "Jul – Aug 2026",
+    "short": "A Slido-style platform: hosts launch polls and the audience votes by room code or QR code, with live charts and no page refreshes.",
+    "summary": "A real-time polling platform in the style of Mentimeter or Slido. Hosts launch polls and the audience votes by room code or QR code, with no page refreshes.",
+    "points": [
+      "Next.js 15 (App Router), React 19 and TypeScript on the front end.",
+      "Supabase (PostgreSQL) with Realtime for instant updates.",
+      "Row Level Security keeps host privileges separate from audience access.",
+      "Live bar charts and word clouds with Plotly; mobile-first onboarding with Tailwind CSS and dynamic QR codes."
+    ],
+    "tech": [
+      "Next.js 15",
+      "Supabase",
+      "Tailwind",
+      "Plotly"
+    ],
+    "stack": [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "Plotly"
+    ],
+    "links": [
+      {
+        "label": "View code on GitHub",
+        "url": "https://github.com/rahimjonkomiljonov/audience-polling"
+      }
+    ]
+  },
+  {
+    "id": "finance",
+    "title": "Finance Widget",
+    "kind": "Desktop · Mobile",
+    "period": "2026",
+    "short": "A stock-portfolio tracker for Windows and Android with allocation charts, gain/loss, a USD/KRW toggle and a home-screen widget. No account, no server.",
+    "summary": "A stock-portfolio tracker for Windows and Android. Add holdings by ticker, shares and buy price (USD or KRW) and see allocation, gain/loss and today’s move.",
+    "points": [
+      "Desktop: Electron, React, TypeScript and Recharts with a donut allocation chart and a USD/KRW toggle.",
+      "Android: Kotlin and Jetpack Compose with a home-screen widget that shows each stock’s change since the previous close.",
+      "No account and no server: all data stays on the device.",
+      "Fixed a bug where a KRW stock was treated as USD and showed a +37,765% “gain”. Each price now carries its own currency, and the app shows “—” when an exchange rate is missing."
+    ],
+    "tech": [
+      "Electron",
+      "React",
+      "Kotlin",
+      "Compose"
+    ],
+    "stack": [
+      "Electron",
+      "React",
+      "TypeScript",
+      "Kotlin",
+      "Jetpack Compose",
+      "WorkManager"
+    ],
+    "links": [
+      {
+        "label": "View code on GitHub",
+        "url": "https://github.com/rahimjonkomiljonov/finance-widget"
+      }
+    ]
+  },
+  {
+    "id": "recipe",
+    "title": "Recipe Manager",
+    "kind": "AI · Web",
+    "period": "2026",
+    "short": "Turns recipe websites, YouTube videos and Instagram posts into structured, searchable recipes. Gemini watches the video directly.",
+    "summary": "Turns recipe websites, YouTube videos and Instagram posts into structured recipes in a searchable collection.",
+    "points": [
+      "Reads schema.org JSON-LD from websites, falling back to Microdata and HTML heuristics.",
+      "Google Gemini’s multimodal API watches YouTube videos directly (audio and on-screen text), so it does not depend on the description.",
+      "When Instagram blocks scraping, it falls back to a manual paste.",
+      "Model output is constrained with a JSON Schema so every recipe has the same shape."
+    ],
+    "tech": [
+      "TypeScript",
+      "Node.js",
+      "Gemini API",
+      "SQLite"
+    ],
+    "stack": [
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "SQLite",
+      "Gemini API",
+      "Cheerio"
+    ],
+    "links": [
+      {
+        "label": "View code on GitHub",
+        "url": "https://github.com/rahimjonkomiljonov/recipe-from-url"
+      }
+    ]
+  }
+]
