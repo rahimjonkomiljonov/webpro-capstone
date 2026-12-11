@@ -1,0 +1,13 @@
+# Describes the API for Render (New > Blueprint)
+services:
+  - type: web
+    name: rahimjon-portfolio-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: ALLOWED_ORIGIN
+        sync: false # type the frontend address in the Render dashboard
